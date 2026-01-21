@@ -63,7 +63,7 @@ Advanced pattern matching to detect:
 If you must deploy to production (strongly discouraged), implement:
 
 #### 1. Authentication & Authorization
-```typescript
+\`\`\`typescript
 // Add authentication middleware
 import { getServerSession } from "next-auth/next";
 
@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
   }
   // ... rest of the code
 }
-```
+\`\`\`
 
 #### 2. Role-Based Access Control
 - Implement user roles (admin, user, viewer)
@@ -82,7 +82,7 @@ export async function POST(request: NextRequest) {
 - Log all command attempts
 
 #### 3. Command Whitelisting
-```typescript
+\`\`\`typescript
 // Instead of blacklisting, use whitelisting
 const ALLOWED_COMMANDS = [
   'ls', 'dir', 'echo', 'date', 'whoami', 'pwd', 'cd'
@@ -92,10 +92,10 @@ function isAllowed(command: string): boolean {
   const baseCommand = command.split(' ')[0];
   return ALLOWED_COMMANDS.includes(baseCommand);
 }
-```
+\`\`\`
 
 #### 4. Audit Logging
-```typescript
+\`\`\`typescript
 // Log all commands to a secure database
 await logCommand({
   user: session.user.email,
@@ -104,10 +104,10 @@ await logCommand({
   ip: request.ip,
   result: success ? 'success' : 'failure'
 });
-```
+\`\`\`
 
 #### 5. Rate Limiting
-```typescript
+\`\`\`typescript
 // Limit commands per user per time period
 import { Ratelimit } from "@upstash/ratelimit";
 
@@ -120,7 +120,7 @@ const { success } = await ratelimit.limit(userEmail);
 if (!success) {
   return NextResponse.json({ error: 'Rate limit exceeded' }, { status: 429 });
 }
-```
+\`\`\`
 
 #### 6. Sandboxing
 - Use Docker containers for command execution
@@ -135,7 +135,7 @@ if (!success) {
 - Firewall rules
 
 #### 8. Input Validation
-```typescript
+\`\`\`typescript
 // Enhanced validation
 function validateCommand(command: string): boolean {
   // Check length
@@ -149,7 +149,7 @@ function validateCommand(command: string): boolean {
   
   return true;
 }
-```
+\`\`\`
 
 ## Known Limitations
 
