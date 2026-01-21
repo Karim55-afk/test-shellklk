@@ -34,26 +34,26 @@ A modern, secure Next.js application that provides an intuitive interface for ex
 ### Installation
 
 1. Install dependencies:
-```bash
+\`\`\`bash
 npm install
-```
+\`\`\`
 
 2. Run the development server:
-```bash
+\`\`\`bash
 npm run dev
-```
+\`\`\`
 
 3. Open your browser and navigate to:
-```
+\`\`\`
 http://localhost:3000
-```
+\`\`\`
 
 ### Production Build
 
-```bash
+\`\`\`bash
 npm run build
 npm start
-```
+\`\`\`
 
 ## Usage
 
@@ -107,7 +107,7 @@ Safe commands to try:
 
 ## Project Structure
 
-```
+\`\`\`
 next-shell/
 ├── app/
 │   ├── api/
@@ -121,7 +121,7 @@ next-shell/
 ├── tsconfig.json              # TypeScript configuration
 ├── tailwind.config.ts         # Tailwind CSS configuration
 └── next.config.ts             # Next.js configuration
-```
+\`\`\`
 
 ## API Endpoint
 
@@ -130,14 +130,14 @@ next-shell/
 Execute a shell command.
 
 **Request Body:**
-```json
+\`\`\`json
 {
   "command": "echo Hello"
 }
-```
+\`\`\`
 
 **Response (Success):**
-```json
+\`\`\`json
 {
   "success": true,
   "output": "Hello\n",
@@ -145,10 +145,10 @@ Execute a shell command.
   "exitCode": 0,
   "executionTime": 45
 }
-```
+\`\`\`
 
 **Response (Failure):**
-```json
+\`\`\`json
 {
   "success": false,
   "output": "",
@@ -156,33 +156,33 @@ Execute a shell command.
   "exitCode": 1,
   "executionTime": 23
 }
-```
+\`\`\`
 
 **Response (Blocked):**
-```json
+\`\`\`json
 {
   "error": "Command blocked for security reasons",
   "output": "",
   "exitCode": -1
 }
-```
+\`\`\`
 
 ## Development
 
 ### Running in Development Mode
-```bash
+\`\`\`bash
 npm run dev
-```
+\`\`\`
 
 ### Type Checking
-```bash
+\`\`\`bash
 npx tsc --noEmit
-```
+\`\`\`
 
 ### Linting
-```bash
+\`\`\`bash
 npm run lint
-```
+\`\`\`
 
 ## License
 
